@@ -15,31 +15,25 @@
     {
         "Entry"
         {
-        "MsmKey" = "8:_0ACB5DB0B97D4D1E8DDE7DCE8723BAC9"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_2A45EE14FD354006B4A1E495265A0AB0"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_49FBFB4AB688458AA1D2CE2D1C6EC364"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_70260D02991A4F6789A3FBFF2E6BE851"
+        "MsmKey" = "8:_A366CDACBF8F450BAC4FE7FA21683530"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_E633F1EC2C734BAEA96571F80DA46EC0"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_FF4CDB1A5D4544D3B86B3CEAA49576A5"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -61,6 +55,14 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+            }
         }
         "Release"
         {
@@ -77,6 +79,22 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
+            }
         }
     }
     "Deployable"
@@ -108,46 +126,6 @@
         }
         "File"
         {
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0ACB5DB0B97D4D1E8DDE7DCE8723BAC9"
-            {
-            "SourcePath" = "8:..\\..\\..\\..\\Downloads\\sqlite3.exe"
-            "TargetName" = "8:sqlite3.exe"
-            "Tag" = "8:"
-            "Folder" = "8:_69AC6C9A288F4D07971224EA72ED9B9F"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2A45EE14FD354006B4A1E495265A0AB0"
-            {
-            "SourcePath" = "8:..\\..\\..\\..\\Downloads\\sqlite3.zip"
-            "TargetName" = "8:sqlite3.zip"
-            "Tag" = "8:"
-            "Folder" = "8:_69AC6C9A288F4D07971224EA72ED9B9F"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_49FBFB4AB688458AA1D2CE2D1C6EC364"
             {
             "SourcePath" = "8:..\\..\\..\\..\\Downloads\\dict.db"
@@ -188,6 +166,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FF4CDB1A5D4544D3B86B3CEAA49576A5"
+            {
+            "SourcePath" = "8:..\\..\\..\\..\\Downloads\\favicon.ico"
+            "TargetName" = "8:favicon.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_69AC6C9A288F4D07971224EA72ED9B9F"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
         }
         "FileType"
         {
@@ -196,9 +194,9 @@
         {
             "{3C67513D-01DD-4637-8A68-80971EB9504F}:_69AC6C9A288F4D07971224EA72ED9B9F"
             {
-            "DefaultLocation" = "8:3 helnii toli bichg"
+            "DefaultLocation" = "8:[ProgramFilesFolder]ToliBichig"
             "Name" = "8:#1925"
-            "AlwaysCreate" = "11:FALSE"
+            "AlwaysCreate" = "11:TRUE"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Property" = "8:TARGETDIR"
@@ -245,7 +243,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Толь бичиг"
         "ProductCode" = "8:{40B5C3A7-0654-484C-AA40-2FBF67BD9A7A}"
-        "PackageCode" = "8:{524B459B-898B-4929-8CC6-8C11A4F24564}"
+        "PackageCode" = "8:{E18A15BA-338B-4ABB-87BD-23B01980462D}"
         "UpgradeCode" = "8:{97AF50B5-1EA5-42EA-B742-FFF396886F46}"
         "AspNetVersion" = "8:"
         "RestartWWWService" = "11:FALSE"
@@ -365,32 +363,18 @@
         }
         "Shortcut"
         {
-            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_207F924517E443D3BC53375B9ED8B583"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_6A56D67E883E4D3DB68B1DEFBE547768"
             {
-            "Name" = "8:Shortcut to %sPrimary output from toli bichig (Active)"
+            "Name" = "8:Toli bichig"
             "Arguments" = "8:"
-            "Description" = "8:"
+            "Description" = "8:Гурван хэлний толь бичиг"
             "ShowCmd" = "3:1"
             "IconIndex" = "3:0"
             "Transitive" = "11:FALSE"
-            "Target" = "8:_70260D02991A4F6789A3FBFF2E6BE851"
+            "Target" = "8:_A366CDACBF8F450BAC4FE7FA21683530"
             "Folder" = "8:_6BF0299A88894FEE8456D769E788B1B6"
             "WorkingFolder" = "8:_69AC6C9A288F4D07971224EA72ED9B9F"
-            "Icon" = "8:"
-            "Feature" = "8:"
-            }
-            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_61D4512D6C4E41B299A112425AFFB6FD"
-            {
-            "Name" = "8:Shortcut to %sPrimary output from toli bichig (Active)"
-            "Arguments" = "8:"
-            "Description" = "8:"
-            "ShowCmd" = "3:1"
-            "IconIndex" = "3:0"
-            "Transitive" = "11:FALSE"
-            "Target" = "8:_70260D02991A4F6789A3FBFF2E6BE851"
-            "Folder" = "8:_A46074606B4B4B38BA759553A55EF214"
-            "WorkingFolder" = "8:_69AC6C9A288F4D07971224EA72ED9B9F"
-            "Icon" = "8:"
+            "Icon" = "8:_FF4CDB1A5D4544D3B86B3CEAA49576A5"
             "Feature" = "8:"
             }
         }
@@ -792,9 +776,9 @@
         }
         "ProjectOutput"
         {
-            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_70260D02991A4F6789A3FBFF2E6BE851"
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_A366CDACBF8F450BAC4FE7FA21683530"
             {
-            "SourcePath" = "8:..\\toli bichig\\obj\\Release\\net10.0-windows\\toli bichig.dll"
+            "SourcePath" = "8:..\\toli bichig\\obj\\Release\\net10.0-windows\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_69AC6C9A288F4D07971224EA72ED9B9F"
@@ -813,7 +797,7 @@
             "IsolateTo" = "8:"
             "ProjectOutputGroupRegister" = "3:1"
             "OutputConfiguration" = "8:"
-            "OutputGroupCanonicalName" = "8:Built"
+            "OutputGroupCanonicalName" = "8:PublishItems"
             "OutputProjectGuid" = "8:{8619C435-9BEB-A227-3A41-F35AA29E8F4A}"
             "ShowKeyOutput" = "11:TRUE"
                 "ExcludeFilters"
