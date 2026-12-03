@@ -95,12 +95,14 @@ namespace toli_bichig
                 "russian TEXT NOT NULL," +
                 "mongolian TEXT NOT NULL)");
 
+     
             Execute(savedConnStr,
-                "CREATE TABLE IF NOT EXISTS saved_words (" +
-                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                "english TEXT NOT NULL," +
-                "russian TEXT NOT NULL," +
-                "mongolian TEXT NOT NULL)");
+    "CREATE TABLE IF NOT EXISTS saved_words (" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+    "eng TEXT NOT NULL," +
+    "mon TEXT NOT NULL," +
+    "rus TEXT NOT NULL," +
+    "saved_at TEXT DEFAULT CURRENT_TIMESTAMP)");
         }
 
         // SQL КОМАНД АЖИЛЛУУЛАХ
@@ -260,12 +262,10 @@ namespace toli_bichig
                 btnAbout.Text = "Тайлбар";
                 btnAbout.Size = new Size(95, 27);
 
-                btnAbout.Location = new Point(
-                    ClientSize.Width - 115,
-                    ClientSize.Height - 38);
+                btnAbout.Location = new Point(480, 420);
 
                 btnAbout.Anchor =
-                    AnchorStyles.Bottom | AnchorStyles.Right;
+                    AnchorStyles.Top | AnchorStyles.Left;
 
                 btnAbout.BackColor = Color.LightBlue;
 
@@ -275,7 +275,6 @@ namespace toli_bichig
             btnAbout.Click += ShowAbout;
             btnAbout.BringToFront();
         }
-
         // АНХНЫ ҮГСИЙГ НЭМЭХ
         private void AddDefaultWords()
         {
@@ -339,6 +338,7 @@ namespace toli_bichig
         }
 
         // ҮГС ХАРУУЛАХ, ХАЙХ
+
         private void LoadWords()
         {
             try
@@ -371,10 +371,9 @@ namespace toli_bichig
                                 break;
 
                             default:
-                                sql +=
-                                    " AND (english LIKE @word " +
-                                    "OR russian LIKE @word " +
-                                    "OR mongolian LIKE @word)";
+                                sql += " AND (english LIKE @word " +
+                                       "OR russian LIKE @word " +
+                                       "OR mongolian LIKE @word)";
                                 break;
                         }
                     }
@@ -398,17 +397,28 @@ namespace toli_bichig
                     }
 
                     grid.Columns["id"].HeaderText = "№";
+                    grid.Columns["english"].HeaderText = "Англи";
+                    grid.Columns["russian"].HeaderText = "Орос";
+                    grid.Columns["mongolian"].HeaderText = "Монгол";
 
-                    grid.Columns["english"].HeaderText =
-                        "Англи";
+                    // Хэлний сонголтоор багана харуулах
+                    int language = cmbLanguage.SelectedIndex;
 
-                    grid.Columns["russian"].HeaderText =
-                        "Орос";
+                    grid.Columns["id"].Visible = true;
 
-                    grid.Columns["mongolian"].HeaderText =
-                        "Монгол";
+                    grid.Columns["english"].Visible =
+                        language == 0 || language == 1;
 
-                    grid.Columns["id"].FillWeight = 30;
+                    grid.Columns["russian"].Visible =
+                        language == 0 || language == 2;
+
+                    grid.Columns["mongolian"].Visible =
+                        language == 0 || language == 3;
+
+                    grid.AutoSizeColumnsMode =
+                        DataGridViewAutoSizeColumnsMode.Fill;
+
+                    grid.Columns["id"].FillWeight = 15;
 
                     grid.ClearSelection();
                     selectedId = -1;
@@ -431,6 +441,7 @@ namespace toli_bichig
                 MessageBox.Show(ex.Message, "Алдаа");
             }
         }
+
 
         // ХООСОН ТАЛБАР ШАЛГАХ
         private bool CheckInputs()
@@ -590,13 +601,11 @@ namespace toli_bichig
             try
             {
                 Execute(savedConnStr,
-                    "INSERT INTO saved_words " +
-                    "(english, russian, mongolian) " +
+                    "INSERT INTO saved_words (eng, rus, mon) " +
                     "SELECT @p0, @p1, @p2 " +
                     "WHERE NOT EXISTS (" +
                     "SELECT 1 FROM saved_words " +
-                    "WHERE english=@p0 AND russian=@p1 " +
-                    "AND mongolian=@p2)",
+                    "WHERE eng=@p0 AND rus=@p1 AND mon=@p2)",
                     txtEnglish.Text.Trim(),
                     txtRussian.Text.Trim(),
                     txtMongolian.Text.Trim());
@@ -625,9 +634,9 @@ namespace toli_bichig
                     con.Open();
 
                     string sql =
-                        "SELECT english || ' - ' || " +
-                        "russian || ' - ' || mongolian " +
-                        "AS saved_word FROM saved_words";
+    "SELECT eng || ' - ' || " +
+    "rus || ' - ' || mon " +
+    "AS saved_word FROM saved_words";
 
                     using (SQLiteDataAdapter da =
                         new SQLiteDataAdapter(sql, con))
